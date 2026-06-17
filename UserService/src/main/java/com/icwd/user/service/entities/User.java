@@ -1,9 +1,12 @@
 package com.icwd.user.service.entities;
 
+import java.util.*;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -18,7 +21,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "micro_users")
 public class User {
-    
+
     @Id
     @Column(name = "ID")
     private String userId;
@@ -31,4 +34,8 @@ public class User {
 
     @Column(name = "ABOUT")
     private String about;
+
+    @Transient
+    private List<Rating> ratings = new ArrayList<>();
+
 }
