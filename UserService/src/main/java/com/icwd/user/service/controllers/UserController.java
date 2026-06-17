@@ -2,7 +2,6 @@ package com.icwd.user.service.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,8 +18,12 @@ import com.icwd.user.service.services.UserService;
 @RequestMapping("/users")
 public class UserController {
     
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+
+    // Constructor injection (eliminates the need for @Autowired)
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
 
     @PostMapping
     public ResponseEntity<User> createUser(@RequestBody User user){
